@@ -1,12 +1,23 @@
-#include<iostream>
+#include <iostream>
+#include <algorithm> 
 using namespace std;
 
-struct Rect{
-	double x,y,w,h;
+struct Rect {
+    double x, y, w, h;
 };
 
-double overlap(){
-
-
-
+double overlap(Rect r1, Rect r2) {
+    double x_start = max(r1.x, r2.x);
+    double x_end   = min(r1.x + r1.w, r2.x + r2.w);
+    double y_top = min(r1.y, r2.y);
+    double y_bottom = max(r1.y - r1.h, r2.y - r2.h);
+    
+    double w_overlap = x_end - x_start;
+    double h_overlap = y_top - y_bottom; 
+    
+    if (w_overlap <= 0 || h_overlap <= 0) {
+        return 0;
+    }
+    
+    return w_overlap * h_overlap;
 }
